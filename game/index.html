@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Forge — a word game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <h1>&#9874; COMPOUND FORGE</h1>
+  <p class="sub">Two little words walk into the forge&hellip; one bigger word walks out.</p>
+
+  <div id="howto" class="panel howto">
+    <h2>How to play</h2>
+    <ol>
+      <li><b>Click two word tiles</b> to forge them into one real compound word: <b>SUN + FLOWER = SUNFLOWER</b>.</li>
+      <li>A good forge scores points and the new word joins your tray &mdash; forge it again for a <b>chain bonus</b> (SUNFLOWER + SEED = SUNFLOWERSEED).</li>
+      <li>A bad pair wastes the metal: you lose one of 3 hearts. Forge as many words as you can in <b>90 seconds</b>.</li>
+    </ol>
+    <div class="twist"><b>The twist:</b> every word you forge becomes a new tile, so your vocabulary grows as you play &mdash; long chains pay double, triple, and more. Over 100 real compound words hide in the forge.</div>
+    <button class="big" id="startBtn">Start forging &#9654;</button>
+    <p class="controls">Mouse: click tiles &middot; Keyboard: type a letter to pick a tile, Enter to forge, Esc to clear</p>
+  </div>
+
+  <div id="play" style="display:none">
+    <div class="panel hud">
+      <span>Score <b id="score">0</b></span>
+      <span>Time <b id="time">90</b>s</span>
+      <span>Level <b id="level">1</b></span>
+      <span class="hearts" id="hearts">&#10084;&#10084;&#10084;</span>
+    </div>
+    <div class="bar"><i id="timebar" style="width:100%"></i></div>
+    <div class="panel">
+      <div class="tray" id="tray"></div>
+      <div class="forge" id="forge"><div class="hint">Pick two tiles to forge a compound word.</div></div>
+    </div>
+    <div class="panel book"><b>Forge book &mdash; words you made:</b><br><span id="book">Nothing yet. Strike the anvil!</span></div>
+  </div>
+
+  <div id="over" class="panel over" style="display:none">
+    <h2>Time&rsquo;s up!</h2>
+    <div class="score" id="finalScore">0</div>
+    <p id="finalStats"></p>
+    <p id="finalBook"></p>
+    <button class="big" id="againBtn">Forge again &#8635;</button>
+  </div>
+</div>
+<script src="words.js"></script>
+<script src="forge.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
